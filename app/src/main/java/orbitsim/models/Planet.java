@@ -6,13 +6,14 @@ import javafx.scene.paint.Color;
 
 public class Planet {
     private Circle sprite;
-    private double xVelocity = 2;
-    private double yVelocity = 1.5;
+    private double xVelocity;
+    private double yVelocity;
+    private double increment;
 
     private double radius;
     private double angle;
 
-    public Planet(double startX, double startY, Color color) {
+    public Planet(double startX, double startY, Color color, double increment, double xVelocity, double yVelocity) {
         this.sprite = new Circle(15.0);
         
         this.sprite.setLayoutX(startX);
@@ -22,8 +23,11 @@ public class Planet {
         double distanceX = startX - 400;
         double distanceY = startY - 300;
 
-        this.angle = Math.atan2(distanceY, distanceY);
+        this.angle = Math.atan2(distanceY, distanceX);
         this.radius = Math.sqrt(Math.pow(distanceX, 2) + Math.pow(distanceY, 2));
+        this.increment = increment;
+        this.xVelocity = xVelocity;
+        this.yVelocity = yVelocity;
 
     }
     
@@ -40,11 +44,11 @@ public class Planet {
      * Moves the planet in a circular orbit
      * 
      */
-    public void circularOrbit(double increment) {
-        this.sprite.setLayoutX(400 + Math.cos(this.angle) * this.radius);
-        this.sprite.setLayoutY(300 + Math.sin(this.angle) * this.radius);
+    public void circularOrbit(double centerX, double centerY) {
+        this.sprite.setLayoutX(centerX + Math.cos(this.angle) * this.radius);
+        this.sprite.setLayoutY(centerY + Math.sin(this.angle) * this.radius);
 
-        this.angle += 0.02;
+        this.angle += this.increment; 
 
 
 

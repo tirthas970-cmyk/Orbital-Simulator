@@ -14,15 +14,15 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) {
-    Pane root = new Pane();
-    root.setStyle("-fx-background-color: black;");
+   Pane gamePane = new Pane();
+    gamePane.setStyle("-fx-background-color: black;");
 
-    SimulationEngine engine = new SimulationEngine(root);
-    engine.start(); 
+    SimulationEngine engine = new SimulationEngine(gamePane);
 
-    Scene scene = new Scene(root, 800, 600);
+    Scene scene = new Scene(gamePane, 800, 600); 
     stage.setScene(scene);
     stage.show();
+    engine.start();
     }
 
     public static void main(String[] args) {

@@ -7,11 +7,11 @@ import javafx.scene.paint.Color;
 public class Sun {
     private Circle sprite;
 
-    public Sun() {
+    public Sun(double centerX, double centerY) {
         this.sprite = new Circle(30);
         
-        this.sprite.setLayoutX(400);
-        this.sprite.setLayoutY(300);
+        this.sprite.setLayoutX(centerX);;
+        this.sprite.setLayoutY(centerY);
         this.sprite.setFill(Color.YELLOW);
     }
     
