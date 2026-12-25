@@ -2,6 +2,7 @@ package orbitsim.models;
 
 import javafx.scene.shape.Circle;
 import javafx.scene.paint.Color; 
+import javafx.scene.shape.Ellipse;
 
 
 public class Planet {
@@ -41,7 +42,10 @@ public class Planet {
     }
 
     /**
-     * Moves the planet in a circular orbit
+     * Moves in an circular motion
+     * 
+     * @param centerX Sun
+     * @param centerY Sun
      * 
      */
     public void circularOrbit(double centerX, double centerY) {
@@ -49,8 +53,15 @@ public class Planet {
         this.sprite.setLayoutY(centerY + Math.sin(this.angle) * this.radius);
 
         this.angle += this.increment; 
+    }
 
+    public Ellipse createOrbit(double centerX, double centerY) {
+        Ellipse orbit = new Ellipse(centerX, centerY, this.radius, this.radius);
+        orbit.setFill(Color.TRANSPARENT);
+        orbit.setStroke(Color.rgb(255, 255, 255, 0.3));
+        orbit.setStrokeWidth(1.5);
 
+        return orbit;
 
     }
 }

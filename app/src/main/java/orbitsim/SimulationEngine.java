@@ -3,6 +3,7 @@ package orbitsim;
 import javafx.animation.AnimationTimer;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Ellipse;
 import orbitsim.models.Planet;
 import java.util.ArrayList;
 import orbitsim.models.Sun;
@@ -13,14 +14,15 @@ public class SimulationEngine {
     double angle = 0;
 
     public SimulationEngine(Pane gamePane) {
-    Planet mercury = new Planet(400, 240, Color.GRAY, 0.040,  4.08,  0.00);
-    Planet venus   = new Planet(480, 300, Color.ORANGE, 0.025,  0.00,  3.54);
-    Planet earth   = new Planet(250, 300, Color.BLUE,  0.018,  0.00, -2.58);
-    Planet mars    = new Planet(400, 480, Color.RED,   0.012, -2.36,  0.00);
-    Planet jupiter = new Planet(150, 100, Color.BROWN, 0.007,  1.10, -1.38);
-    Planet saturn  = new Planet(650, 100, Color.GOLD,   0.005,  1.10,  1.38);
-    Planet uranus  = new Planet(150, 500, Color.LIGHTBLUE, 0.003, -1.10, -1.38);
-    Planet neptune = new Planet(650, 500, Color.DARKBLUE,  0.002, -1.10,  1.38);
+  Planet mercury = new Planet(400, 250, Color.GRAY,      0.040,  4.08,  0.00); // Radius: 50
+Planet venus   = new Planet(480, 300, Color.ORANGE,    0.025,  0.00,  3.54); // Radius: 80
+Planet earth   = new Planet(290, 300, Color.BLUE,      0.018,  0.00, -2.58); // Radius: 110
+Planet mars    = new Planet(400, 440, Color.RED,       0.012, -2.36,  0.00); // Radius: 140
+Planet jupiter = new Planet(280, 175, Color.BROWN,     0.007,  1.10, -1.38); // Radius: ~173
+Planet saturn  = new Planet(550, 160, Color.GOLD,      0.005,  1.10,  1.38); // Radius: ~205
+Planet uranus  = new Planet(230, 465, Color.LIGHTBLUE, 0.003, -1.10, -1.38); // Radius: ~237
+Planet neptune = new Planet(600, 480, Color.DARKBLUE,  0.002, -1.10,  1.38); // Radius: ~269
+
 
         planets.add(earth);
         planets.add(venus);
@@ -43,6 +45,15 @@ public class SimulationEngine {
         gamePane.getChildren().add(uranus.getView());
         gamePane.getChildren().add(mars.getView());
         gamePane.getChildren().add(jupiter.getView());
+
+
+    for (Planet p : planets) {
+    Ellipse orbitLine = p.createOrbit(0,0 );
+    orbitLine.centerXProperty().bind(gamePane.widthProperty().divide(2));
+    orbitLine.centerYProperty().bind(gamePane.heightProperty().divide(2));
+    gamePane.getChildren().add(0, orbitLine);
+}
+
 
      this.timer = new AnimationTimer() {
     @Override
