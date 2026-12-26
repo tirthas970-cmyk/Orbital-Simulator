@@ -21,8 +21,8 @@ public class App extends Application {
 
         PerspectiveCamera camera = new PerspectiveCamera(true);
         camera.setNearClip(1);
-        camera.setFarClip(5000);
-        camera.setTranslateZ(-900);
+camera.setFarClip(10000);
+camera.setTranslateZ(-2000);
         scene.setCamera(camera);
 
         Rotate rotateX = new Rotate(-55, Rotate.X_AXIS);

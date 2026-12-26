@@ -10,7 +10,7 @@ public class Sun {
     private Sphere sprite;
 
     public Sun(double centerX, double centerY) {
-        this.sprite = new Sphere(30);
+        this.sprite = new Sphere(50);
         WritableImage glow = new WritableImage(1, 1);
         glow.getPixelWriter().setColor(0, 0, Color.YELLOW);
         PhongMaterial sunMat = new PhongMaterial(Color.YELLOW);

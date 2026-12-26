@@ -20,27 +20,29 @@ public class Planet {
     private double angle;
     private final double mu = 720; // Sun's gravity
     private final double c = 60;   // Speed of light (controls Einstein warping)
+    private double size;
 
-    public Planet(double startX, double startY, double startZ, Color color, double increment, double xVelocity, double yVelocity, double zVelocity) {
-        this.distanceX = startX - 400.0;
-        this.distanceY = startY - 300.0;
-        this.distanceZ = startZ;
-        this.zVelocity = zVelocity;
+  public Planet(double startX, double startY, double startZ, double size, Color color,
+              double increment, double xVelocity, double yVelocity, double zVelocity) {
+    this.distanceX = startX;
+    this.distanceY = startY;
+    this.distanceZ = startZ;
 
-        this.sprite = new Sphere(15.0);        
-        this.sprite.setTranslateX(this.distanceX);
-        this.sprite.setTranslateY(this.distanceY);
-        this.sprite.setTranslateZ(this.distanceZ);        PhongMaterial material = new PhongMaterial(color);
-        this.sprite.setMaterial(material);
+    this.sprite = new Sphere(size);
+    this.sprite.setTranslateX(this.distanceX);
+    this.sprite.setTranslateY(this.distanceY);
+    this.sprite.setTranslateZ(this.distanceZ);
+    this.sprite.setMaterial(new PhongMaterial(color));
 
-        this.angle = Math.atan2(distanceY, distanceX);
-        this.radius = Math.sqrt(
-            distanceX * distanceX + distanceY * distanceY + distanceZ * distanceZ
-        );  
+    this.angle = Math.atan2(distanceY, distanceX);
+    this.radius = Math.sqrt(
+        distanceX * distanceX + distanceY * distanceY + distanceZ * distanceZ
+    );
     this.increment = increment;
-        this.xVelocity = xVelocity;
-        this.yVelocity = yVelocity;
-    }
+    this.xVelocity = xVelocity;
+    this.yVelocity = yVelocity;
+    this.zVelocity = zVelocity;
+}
 
     public Sphere getView() {
         return this.sprite;
