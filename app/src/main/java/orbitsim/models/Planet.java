@@ -1,47 +1,58 @@
 package orbitsim.models;
 
 import javafx.scene.paint.Color;
+import javafx.scene.paint.PhongMaterial;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Ellipse;
+import javafx.scene.shape.Sphere;
 
 public class Planet {
-    private Circle sprite;
+    private  Sphere sprite;
     private double xVelocity;
     private double yVelocity;
+    private double zVelocity;
     private double increment;
     private double distanceX;
     private double distanceY;
+    private double distanceZ;
 
     private double radius;
     private double angle;
     private final double mu = 720; // Sun's gravity
     private final double c = 60;   // Speed of light (controls Einstein warping)
 
-    public Planet(double startX, double startY, Color color, double increment, double xVelocity, double yVelocity) {
+    public Planet(double startX, double startY, double startZ, Color color, double increment, double xVelocity, double yVelocity, double zVelocity) {
         this.distanceX = startX - 400.0;
         this.distanceY = startY - 300.0;
+        this.distanceZ = startZ;
+        this.zVelocity = zVelocity;
 
-        this.sprite = new Circle(15.0);
-        this.sprite.setLayoutX(this.distanceX);
-        this.sprite.setLayoutY(this.distanceY);
-        this.sprite.setFill(color);
+        this.sprite = new Sphere(15.0);        
+        this.sprite.setTranslateX(this.distanceX);
+        this.sprite.setTranslateY(this.distanceY);
+        this.sprite.setTranslateZ(this.distanceZ);        PhongMaterial material = new PhongMaterial(color);
+        this.sprite.setMaterial(material);
 
         this.angle = Math.atan2(distanceY, distanceX);
-        this.radius = Math.hypot(distanceX, distanceY);
-        this.increment = increment;
+        this.radius = Math.sqrt(
+            distanceX * distanceX + distanceY * distanceY + distanceZ * distanceZ
+        );  
+    this.increment = increment;
         this.xVelocity = xVelocity;
         this.yVelocity = yVelocity;
     }
 
-    public Circle getView() {
+    public Sphere getView() {
         return this.sprite;
     }
 
     public void move() {
         this.distanceX += xVelocity;
         this.distanceY += yVelocity;
-        this.sprite.setLayoutX(this.distanceX);
-        this.sprite.setLayoutY(this.distanceY);
+        this.distanceZ += zVelocity;
+        this.sprite.setTranslateX(this.distanceX);
+        this.sprite.setTranslateY(this.distanceY);
+        this.sprite.setTranslateZ(this.distanceZ);
     }
 
     /**
@@ -63,15 +74,20 @@ public class Planet {
      * Calculates the x and y velocity using Einstein's equations
      */
     public void enstienOrbit() {
-        this.radius = Math.hypot(distanceX, distanceY);
-        if (this.radius < 5.0) return;
+        this.radius = Math.sqrt(
+            distanceX * distanceX + distanceY * distanceY + distanceZ * distanceZ
+        );        if (this.radius < 5.0) return;
 
-        double h = (this.distanceX * yVelocity) - (this.distanceY * xVelocity);
+        double hx = distanceY * zVelocity - distanceZ * yVelocity;
+        double hy = distanceZ * xVelocity - distanceX * zVelocity;
+        double hz = distanceX * yVelocity - distanceY * xVelocity;
+        double hSquared = hx * hx + hy * hy + hz * hz;        
         double accel = (-mu / (this.radius * this.radius))
-                * (1 + (3 * h * h) / (c * c * this.radius * this.radius));
+            * (1 + (3 * hSquared) / (c * c * this.radius * this.radius));
 
         this.xVelocity += accel * (distanceX / this.radius);
         this.yVelocity += accel * (distanceY / this.radius);
+        this.zVelocity += accel * (distanceZ / this.radius);
 
         this.move();
     }
