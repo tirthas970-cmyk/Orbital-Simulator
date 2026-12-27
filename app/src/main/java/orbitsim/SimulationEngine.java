@@ -6,6 +6,7 @@ import javafx.scene.Group;
 import javafx.scene.PointLight;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Ellipse;
+import javafx.scene.shape.Polyline;
 import orbitsim.models.Planet;
 import orbitsim.models.Sun;
 
@@ -37,7 +38,7 @@ Planet neptune = new Planet( 580,  580, 0, 13, Color.DARKBLUE,  0.002, -0.66,  0
         planets.add(neptune);
 
         for (Planet p : planets) {
-            Ellipse orbitLine = p.createOrbit(0, 0);
+            Polyline orbitLine = p.createOrbit();
             universe.getChildren().add(orbitLine);
         }
 
@@ -53,6 +54,7 @@ Planet neptune = new Planet( 580,  580, 0, 13, Color.DARKBLUE,  0.002, -0.66,  0
             public void handle(long now) {
                 for (Planet p : planets) {
                     p.enstienOrbit();
+                    p.updateOrbitTrail(0, 0); 
                 }
             }
         };

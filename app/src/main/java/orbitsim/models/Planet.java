@@ -4,6 +4,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.PhongMaterial;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Ellipse;
+import javafx.scene.shape.Polyline;
 import javafx.scene.shape.Sphere;
 
 public class Planet {
@@ -21,6 +22,8 @@ public class Planet {
     private final double mu = 720; // Sun's gravity
     private final double c = 60;   // Speed of light (controls Einstein warping)
     private double size;
+    private Polyline orbitTrail = new Polyline();
+
 
   public Planet(double startX, double startY, double startZ, double size, Color color,
               double increment, double xVelocity, double yVelocity, double zVelocity) {
@@ -42,6 +45,7 @@ public class Planet {
     this.xVelocity = xVelocity;
     this.yVelocity = yVelocity;
     this.zVelocity = zVelocity;
+
 }
 
     public Sphere getView() {
@@ -90,7 +94,6 @@ public class Planet {
         this.xVelocity += accel * (distanceX / this.radius);
         this.yVelocity += accel * (distanceY / this.radius);
         this.zVelocity += accel * (distanceZ / this.radius);
-
         this.move();
     }
 
@@ -102,4 +105,18 @@ public class Planet {
 
         return orbit;
     }
+
+    public Polyline createOrbit() {
+        orbitTrail.setStroke(Color.rgb(255, 255, 255, 0.3));
+        orbitTrail.setStrokeWidth(1.5);
+        return orbitTrail;
+}
+
+public void updateOrbitTrail(double centerX, double centerY) {
+    double screenX = centerX + this.distanceX;
+    double screenY = centerY + this.distanceY;
+    
+    orbitTrail.getPoints().addAll(screenX, screenY);
+}
+
 }
