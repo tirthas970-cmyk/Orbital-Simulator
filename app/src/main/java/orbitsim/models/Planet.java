@@ -19,7 +19,7 @@ public class Planet {
 
     private double radius;
     private double angle;
-    private final double mu = 720; // Sun's gravity
+    private final double mu = 750; // Sun's gravity
     private final double c = 60;   // Speed of light (controls Einstein warping)
     private double size;
     private Polyline orbitTrail = new Polyline();
