@@ -8,6 +8,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Ellipse;
 import javafx.scene.shape.Polyline;
 import orbitsim.models.Planet;
+import orbitsim.models.SpacetimeGrid;
 import orbitsim.models.Sun;
 
 import java.util.ArrayList;
@@ -15,6 +16,7 @@ import java.util.ArrayList;
 public class SimulationEngine {
     private ArrayList<Planet> planets = new ArrayList<>();
     private AnimationTimer timer;
+    private SpacetimeGrid spacetimeGrid = new SpacetimeGrid();
 
     public SimulationEngine(Group universe) {
         PointLight sunLight = new PointLight(Color.WHITE); 
@@ -44,6 +46,8 @@ Planet neptune = new Planet( 580,  580, 0, 13, Color.DARKBLUE,  0.002, -0.66,  0
 
         Sun sun = new Sun(0, 0);
         universe.getChildren().add(sun.getView());
+        universe.getChildren().add(spacetimeGrid.getView());
+
 
         for (Planet p : planets) {
             universe.getChildren().add(p.getView());
@@ -54,6 +58,8 @@ Planet neptune = new Planet( 580,  580, 0, 13, Color.DARKBLUE,  0.002, -0.66,  0
             public void handle(long now) {
                 for (Planet p : planets) {
                     p.enstienOrbit();
+                    double surfaceZ = spacetimeGrid.findDip(p.getDistanceX(), p.getDistanceY());
+                    p.getView().setTranslateZ(surfaceZ - p.getSize());
                     p.updateOrbitTrail(0, 0); 
                 }
             }

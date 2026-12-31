@@ -20,7 +20,7 @@ public class Planet {
     private double radius;
     private double angle;
     private final double mu = 750; // Sun's gravity
-    private final double c = 60;   // Speed of light (controls Einstein warping)
+    private final double c = 300;   // Speed of light (controls Einstein warping)
     private double size;
     private Polyline orbitTrail = new Polyline();
 
@@ -30,6 +30,7 @@ public class Planet {
     this.distanceX = startX;
     this.distanceY = startY;
     this.distanceZ = startZ;
+    this.size = size;
 
     this.sprite = new Sphere(size);
     this.sprite.setTranslateX(this.distanceX);
@@ -117,6 +118,14 @@ public void updateOrbitTrail(double centerX, double centerY) {
     double screenY = centerY + this.distanceY;
     
     orbitTrail.getPoints().addAll(screenX, screenY);
+
+    if (orbitTrail.getPoints().size() > 600) {
+        orbitTrail.getPoints().remove(0, 2);
 }
+}
+public double getDistanceX() { return distanceX; }
+public double getDistanceY() { return distanceY; }
+public double getDistanceZ() { return distanceZ; }
+public double getSize() { return size; }
 
 }
