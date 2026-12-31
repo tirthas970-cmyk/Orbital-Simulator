@@ -1,6 +1,5 @@
 package orbitsim.models;
 
-import java.util.List;
 
 import javafx.scene.image.WritableImage;
 import javafx.scene.paint.Color;
@@ -14,9 +13,14 @@ public class SpacetimeGrid {
     private TriangleMesh grid;
     private int size = 60;
     private float spacing = 60f;
-    private static final double EPSILON = 50.0;        // Matches Sun radius for a smooth bowl bottom
-    private static final double VISUAL_SCALE = 10.0; 
-    private static final double SUN_MU = 750;
+    private static final double SUN_MU = 750.0;      // Matches Planet.java
+    private static final double C = 300.0;           // Matches Planet.java
+    private static final double SUN_RADIUS = 50.0;   // Matches Sun.java
+    private static final double VISUAL_SCALE = 15.0; // Vertical stretch so curvature is clearly visible
+
+    private final double rS = (2.0 * SUN_MU) / (C * C);
+    private final double zMax;
+
     private MeshView gridView;
 
 
@@ -24,6 +28,9 @@ public class SpacetimeGrid {
         grid = new TriangleMesh();
          float offset = (size - 1) * spacing / 2.0f;
 
+         double maxR = Math.hypot(offset, offset);
+         // rim height of the funnel
+         this.zMax = 2.0 * Math.sqrt(rS * Math.max(0.0, maxR - rS));
         // 50 by 50 
         for (int y = 0; y < size; y++) {
             for (int x = 0; x < size; x++) {
@@ -50,7 +57,7 @@ public class SpacetimeGrid {
                     topRight, 0
                 );
 
-                 grid.getFaces().addAll(
+                grid.getFaces().addAll(
                 topRight, 0,
                 bottomLeft, 0,
                 bottomRight, 0
@@ -77,8 +84,20 @@ public class SpacetimeGrid {
 
 
      public double findDip(double x, double y) {
-        double rSquared = (x * x) + (y * y);
-        return (SUN_MU * VISUAL_SCALE) / Math.sqrt(rSquared + (EPSILON * EPSILON));
+double r = Math.hypot(x, y);
+        double z;
+
+        if (SUN_RADIUS > rS && r < SUN_RADIUS) {
+            double capRadius = Math.sqrt((SUN_RADIUS * SUN_RADIUS * SUN_RADIUS) / rS);
+            double zAtSurface = 2.0 * Math.sqrt(rS * (SUN_RADIUS - rS));
+            double edgeHeight = Math.sqrt(capRadius * capRadius - SUN_RADIUS * SUN_RADIUS);
+            z = zAtSurface + edgeHeight - Math.sqrt(capRadius * capRadius - r * r);
+        } else {
+            double safeR = Math.max(r, rS);
+            z = 2.0 * Math.sqrt(rS * (safeR - rS));
+        }
+
+        return (zMax - z) * VISUAL_SCALE;
     
     }
 

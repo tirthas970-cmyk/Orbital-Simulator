@@ -45,6 +45,9 @@ Planet neptune = new Planet( 580,  580, 0, 13, Color.DARKBLUE,  0.002, -0.66,  0
         }
 
         Sun sun = new Sun(0, 0);
+        double sunZ = spacetimeGrid.findDip(0, 0) - 50;
+        sun.getView().setTranslateZ(sunZ);
+        sunLight.setTranslateZ(sunZ);
         universe.getChildren().add(sun.getView());
         universe.getChildren().add(spacetimeGrid.getView());
 
