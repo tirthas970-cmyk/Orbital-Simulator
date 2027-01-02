@@ -1,5 +1,6 @@
 package orbitsim.models;
 
+import javafx.scene.Group;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.PhongMaterial;
 import javafx.scene.shape.Circle;
@@ -23,6 +24,7 @@ public class Planet {
     private final double c = 300;   // Speed of light (controls Einstein warping)
     private double size;
     private Polyline orbitTrail = new Polyline();
+    private Group orbitTrail1 = new Group();
 
 
   public Planet(double startX, double startY, double startZ, double size, Color color,
@@ -107,11 +109,15 @@ public class Planet {
         return orbit;
     }
 
-    public Polyline createOrbit() {
-        orbitTrail.setStroke(Color.rgb(255, 255, 255, 0.3));
-        orbitTrail.setStrokeWidth(1.5);
-        return orbitTrail;
-}
+    //public Polyline createOrbit() {
+       // orbitTrail.setStroke(Color.rgb(255, 255, 255, 0.3));
+        //orbitTrail.setStrokeWidth(1.5);
+        //return orbitTrail;
+// }
+
+ public Group createOrbit() {
+    return orbitTrail1;
+ }
 
 public void updateOrbitTrail(double centerX, double centerY) {
     double screenX = centerX + this.distanceX;
@@ -123,6 +129,21 @@ public void updateOrbitTrail(double centerX, double centerY) {
         orbitTrail.getPoints().remove(0, 2);
 }
 }
+
+/** 3D */
+public void updateOrbitTrail(double centerX, double centerY, double centerZ) {
+    Sphere dot = new Sphere(this.size * 0.2 ); 
+    dot.setMaterial(new PhongMaterial(Color.WHITE));
+    dot.setTranslateX(centerX + this.distanceX);
+    dot.setTranslateY(centerY + this.distanceY);
+    dot.setTranslateZ(centerZ);
+
+    if (orbitTrail1.getChildren().size() >= 250) {
+        orbitTrail1.getChildren().remove(0);
+    }
+    orbitTrail1.getChildren().add(dot); }
+
+
 public double getDistanceX() { return distanceX; }
 public double getDistanceY() { return distanceY; }
 public double getDistanceZ() { return distanceZ; }

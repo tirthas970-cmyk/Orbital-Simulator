@@ -40,7 +40,7 @@ Planet neptune = new Planet( 580,  580, 0, 13, Color.DARKBLUE,  0.002, -0.66,  0
         planets.add(neptune);
 
         for (Planet p : planets) {
-            Polyline orbitLine = p.createOrbit();
+            Group orbitLine = p.createOrbit();
             universe.getChildren().add(orbitLine);
         }
 
@@ -63,7 +63,7 @@ Planet neptune = new Planet( 580,  580, 0, 13, Color.DARKBLUE,  0.002, -0.66,  0
                     p.enstienOrbit();
                     double surfaceZ = spacetimeGrid.findDip(p.getDistanceX(), p.getDistanceY());
                     p.getView().setTranslateZ(surfaceZ - p.getSize());
-                    p.updateOrbitTrail(0, 0); 
+                    p.updateOrbitTrail(0, 0, surfaceZ - p.getSize()); 
                 }
             }
         };
